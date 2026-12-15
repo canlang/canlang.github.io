@@ -28,7 +28,7 @@ const highlightAuthor = (authors: string[]) =>
           {cv.name} <span class="ko-name">이상재</span>
         </h1>
         <p class="role-affiliation">
-          {cv.title} · Ph.D., KAIST
+          {cv.title} | Ph.D., KAIST
         </p>
         <p class="headline-summary">
           {cv.headline}
@@ -43,19 +43,19 @@ const highlightAuthor = (authors: string[]) =>
           <button id="copy-email-btn" class="text-link" data-email={cv.email}>
             Email
           </button>
-          <span class="sep">/</span>
+          <span class="sep" aria-hidden="true">/</span>
           <a href="/sangjae-lee-pro-academic-cv.pdf" target="_blank" rel="noreferrer" class="text-link">
             CV (PDF) ↗
           </a>
-          <span class="sep">/</span>
+          <span class="sep" aria-hidden="true">/</span>
           <a href={cv.github} target="_blank" rel="noreferrer" class="text-link">
             GitHub ↗
           </a>
-          <span class="sep">/</span>
+          <span class="sep" aria-hidden="true">/</span>
           <a href={cv.linkedin} target="_blank" rel="noreferrer" class="text-link">
             LinkedIn ↗
           </a>
-          <span class="sep">/</span>
+          <span class="sep" aria-hidden="true">/</span>
           <span class="meta-location">📍 {cv.location}</span>
         </nav>
       </div>
@@ -125,9 +125,9 @@ const highlightAuthor = (authors: string[]) =>
 
               <div class="pub-meta">
                 <span class="venue-name">{paper.venue}</span>
-                <span class="meta-dot">·</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
                 <span class="pub-year">{paper.year}</span>
-                <span class="meta-dot">·</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
                 <span class="badge-type">{paper.type}</span>
                 <span class="meta-actions">
                   [<a href={paper.url} target="_blank" rel="noreferrer">DOI / Paper ↗</a>]
@@ -202,7 +202,7 @@ const highlightAuthor = (authors: string[]) =>
       </div>
 
       <div class="additional-grants-block">
-        <h4 class="sub-heading">Additional Sponsored Contracts</h4>
+        <h3 class="sub-heading">Additional Sponsored Contracts</h3>
         <ul class="bullet-list-simple">
           {cv.sponsoredResearch.additional.map((item) => (
             <li>
@@ -221,7 +221,7 @@ const highlightAuthor = (authors: string[]) =>
           <div class="edu-card">
             <div class="edu-header">
               <span class="edu-school-name">
-                <strong>{edu.school}</strong> · {edu.degree}
+                <strong>{edu.school}</strong> — {edu.degree}
               </span>
               <span class="edu-years">{edu.period}</span>
             </div>
@@ -239,7 +239,7 @@ const highlightAuthor = (authors: string[]) =>
         {cv.skills.map((group) => (
           <div class="skill-category">
             <span class="category-name">{group.label}:</span>
-            <span class="category-items">{group.items.join(" · ")}</span>
+            <span class="category-items">{group.items.join(", ")}</span>
           </div>
         ))}
       </div>
@@ -249,10 +249,13 @@ const highlightAuthor = (authors: string[]) =>
     <footer class="page-footer">
       <p>© {new Date().getFullYear()} {cv.name}. Typeset with Astro & TypeScript.</p>
       <div class="footer-links">
-        <button id="copy-email-footer" class="footer-link-btn" data-email={cv.email}>Email</button> · 
-        <a href={cv.github} target="_blank" rel="noreferrer">GitHub</a> · 
-        <a href={cv.linkedin} target="_blank" rel="noreferrer">LinkedIn</a> · 
-        <a href="/sangjae-lee-pro-academic-cv.pdf" target="_blank">Printable PDF</a>
+        <button id="copy-email-footer" class="footer-link-btn" data-email={cv.email}>Email</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={cv.github} target="_blank" rel="noreferrer">GitHub</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href={cv.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/sangjae-lee-pro-academic-cv.pdf" target="_blank" rel="noreferrer">Printable PDF</a>
       </div>
     </footer>
   </main>
@@ -260,12 +263,14 @@ const highlightAuthor = (authors: string[]) =>
 
 <script>
   // Toast Utility
+  let toastTimer: number | undefined;
   function showToast(message: string) {
     const toast = document.getElementById("toast");
     if (!toast) return;
+    window.clearTimeout(toastTimer);
     toast.textContent = message;
     toast.classList.add("show");
-    setTimeout(() => {
+    toastTimer = window.setTimeout(() => {
       toast.classList.remove("show");
     }, 2400);
   }
@@ -280,9 +285,18 @@ const highlightAuthor = (authors: string[]) =>
 
   // Copy Email Handlers
   function copyEmail(email: string) {
-    navigator.clipboard.writeText(email).then(() => {
-      showToast(`Email copied: ${email}`);
-    });
+    if (!navigator.clipboard) {
+      showToast("Failed to copy to clipboard");
+      return;
+    }
+    navigator.clipboard
+      .writeText(email)
+      .then(() => {
+        showToast(`Email copied: ${email}`);
+      })
+      .catch(() => {
+        showToast("Failed to copy to clipboard");
+      });
   }
 
   document.getElementById("copy-email-btn")?.addEventListener("click", (e) => {
@@ -301,7 +315,8 @@ const highlightAuthor = (authors: string[]) =>
       const parent = btn.closest(".pub-entry");
       const drawer = parent?.querySelector(".bibtex-container");
       if (drawer) {
-        drawer.classList.toggle("hidden");
+        const isHidden = drawer.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isHidden));
       }
     });
   });
@@ -309,9 +324,18 @@ const highlightAuthor = (authors: string[]) =>
   document.querySelectorAll(".copy-bibtex-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const bibtex = btn.getAttribute("data-bibtex") || "";
-      navigator.clipboard.writeText(bibtex).then(() => {
-        showToast("BibTeX copied to clipboard!");
-      });
+      if (!navigator.clipboard) {
+        showToast("Failed to copy to clipboard");
+        return;
+      }
+      navigator.clipboard
+        .writeText(bibtex)
+        .then(() => {
+          showToast("BibTeX copied to clipboard!");
+        })
+        .catch(() => {
+          showToast("Failed to copy to clipboard");
+        });
     });
   });
 </script>
@@ -333,7 +357,7 @@ const highlightAuthor = (authors: string[]) =>
     --link-color: #0969da;
     --link-hover: #0550ae;
 
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
   }
 
@@ -704,7 +728,7 @@ const highlightAuthor = (authors: string[]) =>
     text-transform: uppercase;
     font-weight: 600;
   }
-  .meta-dot {
+  .meta-sep {
     color: var(--border-subtle);
   }
   .meta-actions {
@@ -990,6 +1014,9 @@ const highlightAuthor = (authors: string[]) =>
   .footer-link-btn:hover {
     color: var(--link-color);
   }
+  .footer-links .sep {
+    margin: 0 0.35rem;
+  }
 
   /* Mobile */
   @media (max-width: 720px) {
@@ -1021,6 +1048,19 @@ const highlightAuthor = (authors: string[]) =>
 
   /* Print */
   @media print {
+    :root,
+    :global(.dark) {
+      --bg-main: #ffffff;
+      --bg-subtle: #ffffff;
+      --bg-tag: #ffffff;
+      --border-subtle: #cccccc;
+      --border-strong: #000000;
+      --text-primary: #000000;
+      --text-secondary: #222222;
+      --text-muted: #444444;
+      --text-accent: #000000;
+      --link-color: #000000;
+    }
     body {
       font-size: 9.5pt;
       line-height: 1.4;

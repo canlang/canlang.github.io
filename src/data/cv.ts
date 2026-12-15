@@ -1,7 +1,7 @@
 export const cv = {
   name: "Sangjae Lee",
   title: "Staff Engineer, Samsung Research",
-  headline: "Telco AI · Autonomous Agentic Networks · Wireless Intelligence",
+  headline: "Telco AI | Autonomous Agentic Networks | Wireless Intelligence",
   email: "research@studiosjlee.com",
   github: "https://github.com/canlang",
   linkedin: "https://www.linkedin.com/in/sjlee-korea/",
