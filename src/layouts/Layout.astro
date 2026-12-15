@@ -2,9 +2,10 @@
 interface Props {
   title: string;
   description: string;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description } = Astro.props;
+const { title, description, jsonLd } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL("/avatar2.jpg", Astro.site);
 const gaId = import.meta.env.PROD ? (import.meta.env.PUBLIC_GA_ID || "G-6MQETRMEH0") : "";
@@ -32,6 +33,10 @@ const gaId = import.meta.env.PROD ? (import.meta.env.PUBLIC_GA_ID || "G-6MQETRME
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary" />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
 
     {gaId && (
       <>

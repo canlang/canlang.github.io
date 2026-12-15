@@ -6,9 +6,29 @@ const highlightAuthor = (authors: string[]) =>
   authors
     .map((author) => (author.includes(cv.name) ? `<strong class="author-highlight">${author}</strong>` : author))
     .join(", ");
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: cv.name,
+  alternateName: "이상재",
+  url: Astro.site?.toString() || "https://research.studiosjlee.com/",
+  image: new URL("/avatar2.jpg", Astro.site).toString(),
+  jobTitle: "Staff Engineer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Samsung Research"
+  },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "KAIST" },
+    { "@type": "CollegeOrUniversity", name: "Hanyang University" }
+  ],
+  knowsAbout: cv.interests,
+  sameAs: [cv.github, cv.linkedin, cv.scholar]
+};
 ---
 
-<Layout title={`${cv.name} | Staff Engineer, Samsung Research`} description={cv.intro}>
+<Layout title={`${cv.name} | Staff Engineer, Samsung Research`} description={cv.intro} jsonLd={personJsonLd}>
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -44,7 +64,14 @@ const highlightAuthor = (authors: string[]) =>
             Email
           </button>
           <span class="sep" aria-hidden="true">/</span>
-          <a href="/sangjae-lee-pro-academic-cv.pdf" target="_blank" rel="noreferrer" class="text-link">
+          <a
+            href="/sangjae-lee-pro-academic-cv.pdf"
+            target="_blank"
+            rel="noreferrer"
+            class="text-link"
+            data-ga-event="download_cv_pdf"
+            data-ga-label="header_cv_pdf"
+          >
             CV (PDF) ↗
           </a>
           <span class="sep" aria-hidden="true">/</span>
@@ -56,12 +83,24 @@ const highlightAuthor = (authors: string[]) =>
             LinkedIn ↗
           </a>
           <span class="sep" aria-hidden="true">/</span>
+          <a href={cv.scholar} target="_blank" rel="noreferrer" class="text-link">
+            Google Scholar ↗
+          </a>
+          <span class="sep" aria-hidden="true">/</span>
           <span class="meta-location">📍 {cv.location}</span>
         </nav>
       </div>
 
       <div class="avatar-holder">
-        <img src="/avatar2.jpg" alt={cv.name} class="avatar-photo" />
+        <img
+          src="/avatar2.jpg"
+          alt={cv.name}
+          class="avatar-photo"
+          width="140"
+          height="140"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
     </header>
 
@@ -116,7 +155,13 @@ const highlightAuthor = (authors: string[]) =>
           <li class="pub-entry">
             <div class="pub-body">
               <h3 class="pub-title">
-                <a href={paper.url} target="_blank" rel="noreferrer">
+                <a
+                  href={paper.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-ga-event="open_paper"
+                  data-ga-label={paper.title}
+                >
                   {paper.title}
                 </a>
               </h3>
@@ -130,7 +175,13 @@ const highlightAuthor = (authors: string[]) =>
                 <span class="meta-sep" aria-hidden="true">/</span>
                 <span class="badge-type">{paper.type}</span>
                 <span class="meta-actions">
-                  [<a href={paper.url} target="_blank" rel="noreferrer">DOI / Paper ↗</a>]
+                  [<a
+                    href={paper.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-ga-event="open_paper"
+                    data-ga-label={paper.title}
+                  >DOI / Paper ↗</a>]
                   {paper.bibtex && (
                     <button class="bibtex-toggle-btn" type="button" aria-expanded="false">
                       [BibTeX]
@@ -143,7 +194,11 @@ const highlightAuthor = (authors: string[]) =>
                 <div class="bibtex-container hidden">
                   <div class="bibtex-header">
                     <span>BibTeX Citation</span>
-                    <button class="copy-bibtex-btn" data-bibtex={paper.bibtex}>
+                    <button
+                      class="copy-bibtex-btn"
+                      data-bibtex={paper.bibtex}
+                      data-paper-title={paper.title}
+                    >
                       Copy to Clipboard
                     </button>
                   </div>
@@ -255,7 +310,17 @@ const highlightAuthor = (authors: string[]) =>
         <span class="sep" aria-hidden="true">/</span>
         <a href={cv.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a href="/sangjae-lee-pro-academic-cv.pdf" target="_blank" rel="noreferrer">Printable PDF</a>
+        <a href={cv.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a
+          href="/sangjae-lee-pro-academic-cv.pdf"
+          target="_blank"
+          rel="noreferrer"
+          data-ga-event="download_cv_pdf"
+          data-ga-label="footer_printable_pdf"
+        >
+          Printable PDF
+        </a>
       </div>
     </footer>
   </main>
@@ -283,8 +348,15 @@ const highlightAuthor = (authors: string[]) =>
     showToast(`Switched to ${isDark ? "Dark" : "Light"} mode`);
   });
 
+  function trackEvent(eventName: string, params: Record<string, string> = {}) {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === "function") {
+      w.gtag("event", eventName, params);
+    }
+  }
+
   // Copy Email Handlers
-  function copyEmail(email: string) {
+  function copyEmail(email: string, location: "header" | "footer") {
     if (!navigator.clipboard) {
       showToast("Failed to copy to clipboard");
       return;
@@ -292,6 +364,7 @@ const highlightAuthor = (authors: string[]) =>
     navigator.clipboard
       .writeText(email)
       .then(() => {
+        trackEvent("copy_email", { location });
         showToast(`Email copied: ${email}`);
       })
       .catch(() => {
@@ -300,13 +373,13 @@ const highlightAuthor = (authors: string[]) =>
   }
 
   document.getElementById("copy-email-btn")?.addEventListener("click", (e) => {
-    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "research@studiosjlee.com";
-    copyEmail(email);
+    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "summit@kaist.ac.kr";
+    copyEmail(email, "header");
   });
 
   document.getElementById("copy-email-footer")?.addEventListener("click", (e) => {
-    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "research@studiosjlee.com";
-    copyEmail(email);
+    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "summit@kaist.ac.kr";
+    copyEmail(email, "footer");
   });
 
   // BibTeX Toggle & Copy
@@ -324,6 +397,7 @@ const highlightAuthor = (authors: string[]) =>
   document.querySelectorAll(".copy-bibtex-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const bibtex = btn.getAttribute("data-bibtex") || "";
+      const paperTitle = btn.getAttribute("data-paper-title") || "";
       if (!navigator.clipboard) {
         showToast("Failed to copy to clipboard");
         return;
@@ -331,11 +405,26 @@ const highlightAuthor = (authors: string[]) =>
       navigator.clipboard
         .writeText(bibtex)
         .then(() => {
+          trackEvent("copy_bibtex", { paper_title: paperTitle });
           showToast("BibTeX copied to clipboard!");
         })
         .catch(() => {
           showToast("Failed to copy to clipboard");
         });
+    });
+  });
+
+  document.querySelectorAll('[data-ga-event="download_cv_pdf"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const linkLocation = link.getAttribute("data-ga-label") || "unknown";
+      trackEvent("download_cv_pdf", { link_location: linkLocation });
+    });
+  });
+
+  document.querySelectorAll('[data-ga-event="open_paper"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const paperTitle = link.getAttribute("data-ga-label") || "";
+      trackEvent("open_paper", { paper_title: paperTitle });
     });
   });
 </script>

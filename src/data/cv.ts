@@ -2,9 +2,10 @@ export const cv = {
   name: "Sangjae Lee",
   title: "Staff Engineer, Samsung Research",
   headline: "Telco AI | Autonomous Agentic Networks | Wireless Intelligence",
-  email: "research@studiosjlee.com",
+  email: "summit@kaist.ac.kr",
   github: "https://github.com/canlang",
   linkedin: "https://www.linkedin.com/in/sjlee-korea/",
+  scholar: "https://scholar.google.com/citations?user=N4F2m_MAAAAJ",
   location: "Seoul / Daejeon, Republic of Korea",
   intro:
     "Staff Engineer at Samsung Research with a Ph.D. in Computer Science from KAIST. My research investigates autonomous network orchestration through Large Telecom Models (LTM) and collaborative AI multi-agent architectures, bridging domain-specialized foundation models with mission-critical wireless systems.",
