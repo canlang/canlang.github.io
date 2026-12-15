@@ -234,37 +234,47 @@ const personJsonLd = {
       </div>
     </section>
 
-    <!-- Sponsored Research & Platforms -->
+    <!-- Research Projects & Platforms -->
     <section class="content-section">
-      <h2 class="section-heading">Sponsored Research & Platforms</h2>
+      <h2 class="section-heading">Research Projects & Platforms</h2>
       <div class="grants-list">
-        {cv.sponsoredResearch.featured.map((grant) => (
+        {cv.researchProjects.map((group) => (
           <div class="grant-row">
             <div class="grant-title-line">
-              <span class="grant-name">
-                {grant.url ? (
-                  <a href={grant.url} target="_blank" rel="noreferrer">{grant.title} ↗</a>
-                ) : (
-                  grant.title
-                )}
-              </span>
-              <span class="grant-meta-sub">{grant.sponsor} ({grant.period})</span>
+              <span class="grant-name">{group.sponsor}</span>
+              <span class="grant-meta-sub">{group.location}</span>
             </div>
-            <p class="grant-role-tag">{grant.role}</p>
-            <p class="grant-body-desc">{grant.description}</p>
+            <ul class="project-items-list">
+              {group.projects.map((proj) => (
+                <li class="project-item-row">
+                  <span class="project-item-title">{proj.title}</span>
+                  <span class="grant-meta-sub">{proj.period}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
 
       <div class="additional-grants-block">
-        <h3 class="sub-heading">Additional Sponsored Contracts</h3>
-        <ul class="bullet-list-simple">
-          {cv.sponsoredResearch.additional.map((item) => (
-            <li>
-              <strong>{item.title}</strong> — <span class="muted">{item.sponsor} ({item.period})</span>
-            </li>
+        <h3 class="sub-heading">Platforms & Community Service</h3>
+        <div class="platforms-list">
+          {cv.platforms.map((platform) => (
+            <div class="platform-row">
+              <div class="grant-title-line">
+                <span class="grant-name">
+                  {platform.url ? (
+                    <a href={platform.url} target="_blank" rel="noreferrer">{platform.name} — {platform.title} ↗</a>
+                  ) : (
+                    `${platform.name} — ${platform.title}`
+                  )}
+                </span>
+                <span class="grant-meta-sub">{platform.period}</span>
+              </div>
+              <p class="grant-body-desc">{platform.description}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -932,15 +942,15 @@ const personJsonLd = {
     margin-bottom: 0.35rem;
   }
 
-  /* Grants */
+  /* Research Projects & Platforms */
   .grants-list {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
+    gap: 1.05rem;
+    margin-bottom: 1.75rem;
   }
   .grant-row {
-    padding-bottom: 1.25rem;
+    padding-bottom: 0.9rem;
     border-bottom: 1px dashed var(--border-subtle);
   }
   .grant-row:last-child {
@@ -952,7 +962,7 @@ const personJsonLd = {
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.35rem;
   }
   .grant-name {
     font-size: 0.985rem;
@@ -973,11 +983,31 @@ const personJsonLd = {
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .grant-role-tag {
-    font-size: 0.8rem;
-    font-weight: 600;
+  .project-items-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .project-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .project-item-row::before {
+    content: "•";
     color: var(--text-accent);
-    margin-bottom: 0.35rem;
+    position: absolute;
+    left: 0;
+  }
+  .project-item-title {
+    min-width: 0;
   }
   .grant-body-desc {
     font-size: 0.9rem;
@@ -994,22 +1024,20 @@ const personJsonLd = {
     font-size: 0.925rem;
     font-weight: 700;
     color: var(--text-primary);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
   }
-  .bullet-list-simple {
-    list-style: none;
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
+  .platforms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
-  .bullet-list-simple li {
-    margin-bottom: 0.35rem;
+  .platform-row {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px dashed var(--border-subtle);
   }
-  .bullet-list-simple li::before {
-    content: "•";
-    color: var(--text-accent);
-    display: inline-block;
-    width: 1em;
+  .platform-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
   /* Education (Refined Balanced Layout: High Readability + Tightened Spacing) */
@@ -1124,6 +1152,7 @@ const personJsonLd = {
     }
     .exp-title-row,
     .grant-title-line,
+    .project-item-row,
     .edu-header {
       flex-direction: column;
       align-items: flex-start;
@@ -1177,6 +1206,7 @@ const personJsonLd = {
     .pub-entry,
     .exp-entry,
     .grant-row,
+    .platform-row,
     .update-entry,
     .edu-card {
       break-inside: avoid;

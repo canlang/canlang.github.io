@@ -71,70 +71,111 @@ export const cv = {
       focus: "Dean's List (GPA 3.91 / 4.50)"
     }
   ],
-  sponsoredResearch: {
-    featured: [
-      {
-        title: "Automated Techniques for Crowdsourcing Radio Map Construction",
-        sponsor: "Huawei R&D (Shanghai)",
-        period: "Oct 2018 - Sep 2021",
-        role: "Industry-Academic Joint R&D",
-        description:
-          "Developed autonomous robotic mapping ('Rover') and crowdsourced radio map construction frameworks fusing mobile robot SLAM with multi-frequency Wi-Fi fingerprints."
-      },
-      {
-        title: "Crowdsourcing-based Indoor GPS System",
-        sponsor: "National Research Foundation of Korea (NRF)",
-        period: "Mar 2020 - Feb 2021",
-        role: "Government Research Grant",
-        description:
-          "Researched infrastructure-free indoor positioning leveraging ambient 3D geomagnetic anomaly modeling and sequence matching across heterogeneous mobile devices."
-      },
-      {
-        title: "Location-Based Malicious Access Point Detection & Radio Map Systems",
-        sponsor: "Samsung Electronics",
-        period: "2013 - 2018",
-        role: "Industry-Sponsored R&D (3 Consecutive Projects)",
-        description:
-          "Conducted multiple sponsored R&D contracts covering Wi-Fi radio map automatic generation, spatial fingerprint updating, and location-based rogue AP anomaly detection."
-      },
-      {
-        title: "KAILOS: Global Crowdsourced Indoor Positioning Service Platform",
-        sponsor: "KAIST / Open Service Platform",
-        period: "2014 - 2018",
-        role: "Platform Architecture & Operations",
-        url: "https://kailos.io",
-        description:
-          "Architected cloud-native backend APIs, floor-plan registration workflows, and positioning SDKs for a public crowdsourced indoor localization platform operating at kailos.io."
-      }
-    ],
-    additional: [
-      {
-        title: "Integrated Operation Technology for Science Museum Services Based on GIPS",
-        sponsor: "National Research Foundation of Korea (NRF)",
-        period: "2019"
-      },
-      {
-        title: "COVID-19 In-Hospital Infection Prevention & Spatial Contact Tracing",
-        sponsor: "KAIST",
-        period: "2020"
-      },
-      {
-        title: "Integrated Safety Management System for Offshore Plant Workers Based on Hybrid Positioning",
-        sponsor: "NET Co., Ltd.",
-        period: "2017 - 2018"
-      },
-      {
-        title: "Feasibility Test of Applying Indoor Positioning Technology to Railway Stations",
-        sponsor: "Korea Transport Institute (KOTI)",
-        period: "2014 - 2015"
-      },
-      {
-        title: "KTNET-KAIST Joint Research Center Support Project",
-        sponsor: "Korea Trade Network (KTNET)",
-        period: "2012 - 2015"
-      }
-    ]
-  },
+  researchProjects: [
+    {
+      sponsor: "Huawei R&D",
+      location: "Shanghai, China",
+      projects: [
+        {
+          title: "Automated Techniques for Crowdsourcing Radio Map Construction",
+          period: "Oct 2018 - Sep 2021"
+        }
+      ]
+    },
+    {
+      sponsor: "National Research Foundation of Korea (NRF)",
+      location: "Daejeon, Korea",
+      projects: [
+        {
+          title: "Crowdsourcing-based Indoor GPS System",
+          period: "Mar 2020 - Feb 2021"
+        },
+        {
+          title: "Integrated Operation Technology for Science Museum Services Based on GIPS",
+          period: "Jan 2019 - Dec 2019"
+        }
+      ]
+    },
+    {
+      sponsor: "KAIST",
+      location: "Daejeon, Korea",
+      projects: [
+        {
+          title: "COVID-19 Infection Prevention System in Hospitals",
+          period: "Aug 2020 - Dec 2020"
+        },
+        {
+          title: "Robot-based Indoor Positioning for Location-based Home IoT Service Platform",
+          period: "Sep 2016 - Dec 2016"
+        }
+      ]
+    },
+    {
+      sponsor: "Samsung Electronics",
+      location: "Suwon, Korea",
+      projects: [
+        {
+          title: "Location-based Malicious Access Point Detection Technology",
+          period: "May 2018 - Dec 2018"
+        },
+        {
+          title: "Wi-Fi-based Map Construction and Positioning Technology",
+          period: "Apr 2016 - Mar 2017"
+        },
+        {
+          title: "Automatic Generation and Update Technology for Radio Maps",
+          period: "May 2013 - Feb 2014"
+        }
+      ]
+    },
+    {
+      sponsor: "NET Co., Ltd.",
+      location: "Ulsan, Korea",
+      projects: [
+        {
+          title: "Integrated Safety Management System for Offshore Plant Workers Based on Hybrid Positioning Technology",
+          period: "May 2017 - Jul 2018"
+        }
+      ]
+    },
+    {
+      sponsor: "Korea Transport Institute (KOTI)",
+      location: "Sejong, Korea",
+      projects: [
+        {
+          title: "Feasibility Test and Evaluation of Applying Existing Indoor Positioning Technology to Railway Stations",
+          period: "Nov 2014 - Jun 2015"
+        }
+      ]
+    },
+    {
+      sponsor: "Korea Trade Network (KTNET)",
+      location: "Daejeon, Korea",
+      projects: [
+        {
+          title: "KTNET-KAIST Joint Research Center Support Project",
+          period: "Dec 2012 - Jan 2015"
+        }
+      ]
+    }
+  ],
+  platforms: [
+    {
+      name: "KAILOS",
+      title: "Crowdsourcing Indoor Positioning Service Platform",
+      period: "2014 - 2016",
+      url: "https://kailos.io",
+      description:
+        "Contributed to backend APIs, data ingestion workflows, map management, and positioning services for a public crowdsourced indoor localization platform."
+    },
+    {
+      name: "IPIN'14",
+      title: "On-site Indoor Positioning and Navigation Competition",
+      period: "2014",
+      description:
+        "Supported competition scenario design and on-site operations for the IPIN 2014 international indoor positioning competition."
+    }
+  ],
   publications: [
     {
       year: "2020",
@@ -321,7 +362,7 @@ export const cv = {
   metrics: [
     { value: "14+", label: "Years in research" },
     { value: "9", label: "Peer-reviewed publications" },
-    { value: "8+", label: "Sponsored R&D grants" }
+    { value: "11", label: "Research projects" }
   ],
   strengths: []
 };

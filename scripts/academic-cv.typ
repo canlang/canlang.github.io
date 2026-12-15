@@ -136,34 +136,63 @@ My work at Samsung Research centers on the intersection of telecom foundation mo
 + *Sangjae Lee*, Sukhoon Jung, and Dongsoo Han. "Uncaught Signal Imputation for WLAN-Based Positioning." _Proc. ACM MobiGIS '12_, pp. 57–64, 2012. #link("https://dl.acm.org/doi/abs/10.1145/2442810.2442825")[DOI: 10.1145/2442810.2442825]
 + Minkyu Lee, SukHoon Jung, *Sangjae Lee*, and Dongsoo Han. "Elekspot: A Platform for Urban Place Recognition via Crowdsourcing." _Proc. IEEE/IPSJ SAINT '12_, pp. 188–193, 2012. #link("https://ieeexplore.ieee.org/abstract/document/6305280/")[DOI: 10.1109/SAINT.2012.33]
 
-#section("Sponsored Research & Platforms")
+#section("Research Projects")
 #block(breakable: false)[
-  #entry-header([*Automated Techniques for Crowdsourcing Radio Map Construction* — Huawei R&D (Shanghai)], [Oct 2018 – Sep 2021])
-  Developed autonomous robotic mapping ('Rover') and crowdsourced radio map construction frameworks fusing mobile robot SLAM with multi-frequency Wi-Fi fingerprints.
+  #entry-header([*Huawei R&D*], [Shanghai, China])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([Automated Techniques for Crowdsourcing Radio Map Construction], [Oct 2018 – Sep 2021])
 ]
-#v(0.28em)
+#v(0.22em)
 #block(breakable: false)[
-  #entry-header([*Crowdsourcing-based Indoor GPS System* — National Research Foundation of Korea (NRF)], [Mar 2020 – Feb 2021])
-  Researched infrastructure-free indoor positioning leveraging ambient 3D geomagnetic anomaly modeling and sequence matching across heterogeneous mobile devices.
+  #entry-header([*National Research Foundation of Korea (NRF)*], [Daejeon, Korea])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([Crowdsourcing-based Indoor GPS System], [Mar 2020 – Feb 2021])
+  - #entry-header([Integrated Operation Technology for Science Museum Services Based on GIPS], [Jan 2019 – Dec 2019])
 ]
-#v(0.28em)
+#v(0.22em)
 #block(breakable: false)[
-  #entry-header([*Location-Based Malicious Access Point Detection & Radio Map Systems* — Samsung Electronics], [2013 – 2018])
-  Conducted three consecutive sponsored R&D contracts covering Wi-Fi radio map automatic generation, spatial fingerprint updating, and location-based rogue AP anomaly detection.
+  #entry-header([*KAIST*], [Daejeon, Korea])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([COVID-19 Infection Prevention System in Hospitals], [Aug 2020 – Dec 2020])
+  - #entry-header([Robot-based Indoor Positioning for Location-based Home IoT Service Platform], [Sep 2016 – Dec 2016])
 ]
-#v(0.28em)
+#v(0.22em)
 #block(breakable: false)[
-  #entry-header([*KAILOS: Global Crowdsourced Indoor Positioning Service Platform* — #link("https://kailos.io")[kailos.io]], [2014 – 2018])
-  Architected cloud-native backend APIs, floor-plan registration workflows, and positioning SDKs for a public crowdsourced indoor localization platform.
+  #entry-header([*Samsung Electronics*], [Suwon, Korea])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([Location-based Malicious Access Point Detection Technology], [May 2018 – Dec 2018])
+  - #entry-header([Wi-Fi-based Map Construction and Positioning Technology], [Apr 2016 – Mar 2017])
+  - #entry-header([Automatic Generation and Update Technology for Radio Maps], [May 2013 – Feb 2014])
 ]
-#v(0.32em)
-#text(weight: "bold")[Additional Sponsored Contracts:]
-#set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
-- *Integrated Operation Technology for Science Museum Services Based on GIPS* — NRF (2019)
-- *COVID-19 In-Hospital Infection Prevention & Spatial Contact Tracing* — KAIST (2020)
-- *Integrated Safety Management System for Offshore Plant Workers* — NET Co., Ltd. (2017 – 2018)
-- *Feasibility Test of Applying Indoor Positioning Technology to Railway Stations* — KOTI (2014 – 2015)
-- *KTNET-KAIST Joint Research Center Support Project* — Korea Trade Network (KTNET) (2012 – 2015)
+#v(0.22em)
+#block(breakable: false)[
+  #entry-header([*NET Co., Ltd.*], [Ulsan, Korea])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([Integrated Safety Management System for Offshore Plant Workers Based on Hybrid Positioning Technology], [May 2017 – Jul 2018])
+]
+#v(0.22em)
+#block(breakable: false)[
+  #entry-header([*Korea Transport Institute (KOTI)*], [Sejong, Korea])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([Feasibility Test and Evaluation of Applying Existing Indoor Positioning Technology to Railway Stations], [Nov 2014 – Jun 2015])
+]
+#v(0.22em)
+#block(breakable: false)[
+  #entry-header([*Korea Trade Network (KTNET)*], [Daejeon, Korea])
+  #set list(indent: 0.8em, body-indent: 0.45em, spacing: 0.25em)
+  - #entry-header([KTNET-KAIST Joint Research Center Support Project], [Dec 2012 – Jan 2015])
+]
+
+#section("Platforms & Community Service")
+#block(breakable: false)[
+  #entry-header([*KAILOS* — Crowdsourcing Indoor Positioning Service Platform (#link("https://kailos.io")[kailos.io])], [2014 – 2016])
+  Contributed to backend APIs, data ingestion workflows, map management, and positioning services for a public crowdsourced indoor localization platform.
+]
+#v(0.24em)
+#block(breakable: false)[
+  #entry-header([*IPIN'14* — On-site Indoor Positioning and Navigation Competition], [2014])
+  Supported competition scenario design and on-site operations for the IPIN 2014 international indoor positioning competition.
+]
 
 #section("Competencies & Tooling")
 #set par(leading: 0.48em)
