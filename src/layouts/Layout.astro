@@ -7,6 +7,7 @@ interface Props {
 const { title, description } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL("/avatar2.jpg", Astro.site);
+const gaId = import.meta.env.PROD ? (import.meta.env.PUBLIC_GA_ID || "G-6MQETRMEH0") : "";
 ---
 
 <!doctype html>
@@ -31,6 +32,21 @@ const ogImageUrl = new URL("/avatar2.jpg", Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary" />
+
+    {gaId && (
+      <>
+        <!-- Google tag (gtag.js) -->
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag("js", new Date());
+          window.gtag("config", gaId);
+        </script>
+      </>
+    )}
 
     <!-- Fonts: Inter & JetBrains Mono for modern academic engineering aesthetic -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
