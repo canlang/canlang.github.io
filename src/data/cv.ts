@@ -3,8 +3,6 @@ export const cv = {
   title: "Staff Engineer, Samsung Research",
   headline: "Telco AI · Autonomous Agentic Networks · Wireless Intelligence",
   email: "research@studiosjlee.com",
-  secondaryEmail: "summit@kaist.ac.kr",
-  phone: "+82-10-8960-0708",
   github: "https://github.com/canlang",
   linkedin: "https://www.linkedin.com/in/sjlee-korea/",
   location: "Seoul / Daejeon, Republic of Korea",

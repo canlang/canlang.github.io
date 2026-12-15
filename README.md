@@ -1,11 +1,11 @@
 # Sangjae Lee - Academic CV & Research Portfolio
 
-Modern academic CV and engineering portfolio website powered by **Astro 5.x + TypeScript**.
+Modern academic CV and engineering portfolio website powered by **Astro 7.x + TypeScript**.
 
 🌐 **Live Site**: [https://research.studiosjlee.com](https://research.studiosjlee.com)
 
 ## Tech Stack
-- **Framework**: [Astro 5.x](https://astro.build/) (Static Site Generator, Zero JS by default)
+- **Framework**: [Astro 7.x](https://astro.build/) (Static Site Generator, Zero JS by default)
 - **Language**: TypeScript
 - **Hosting**: GitHub Pages via GitHub Actions
 - **Custom Domain**: `research.studiosjlee.com`
