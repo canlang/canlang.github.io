@@ -125,7 +125,7 @@ My work at Samsung Research bridges AI-driven autonomous network optimization wi
     [Mar 2006 – Feb 2010],
   )
   #text(size: 8.8pt, fill: luma(60))[Project: Intelligent Lane Detection] \
-  Academic Merit Scholarship, Dean's List (GPA 3.91 / 4.50)
+  Academic Merit & Lee Gahyung Scholarships, Dean's List
 ]
 
 #section("Selected Publications")

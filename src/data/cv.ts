@@ -79,7 +79,7 @@ export const cv = {
       school: "Hanyang University",
       period: "Mar 2006 - Feb 2010",
       detail: "Project: Intelligent Lane Detection",
-      focus: "Academic Merit Scholarship, Dean's List (GPA 3.91 / 4.50)"
+      focus: "Academic Merit & Lee Gahyung Scholarships, Dean's List"
     }
   ],
   researchProjects: [
