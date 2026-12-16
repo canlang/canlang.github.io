@@ -6,27 +6,35 @@ export const cv = {
   github: "https://github.com/canlang",
   linkedin: "https://www.linkedin.com/in/sjlee-korea/",
   scholar: "https://scholar.google.com/citations?user=N4F2m_MAAAAJ",
-  location: "Seoul / Daejeon, Republic of Korea",
+  location: "Seoul, Republic of Korea",
   intro:
-    "Staff Engineer at Samsung Research with a Ph.D. in Computer Science from KAIST. My research investigates autonomous network orchestration through Large Telecom Models (LTM) and collaborative AI multi-agent architectures, bridging domain-specialized foundation models with mission-critical wireless systems.",
+    "Staff Engineer at Samsung Research with a Ph.D. in Computer Science from KAIST. My research spans Large Telecom Models (LTM), multi-agent network optimization, context-aware wireless connectivity, and indoor localization.",
   profile:
-    "My work at Samsung Research centers on the intersection of telecom foundation models, agentic network intelligence, and physical-layer wireless optimization. In collaboration with global telecom leaders—such as our recent joint autonomous network research with SoftBank—I lead efforts to build interoperable, autonomous multi-agent pipelines for resilient next-generation telecommunications.",
+    "My work at Samsung Research bridges AI-driven autonomous network optimization with physical-layer wireless sensing and connectivity. Building on foundational research in geomagnetic/Wi-Fi indoor localization and learned multi-RAT switching, I currently design interoperable multi-agent architectures—including joint research with SoftBank—connecting operator operations context with RAN expertise.",
   recentHighlights: [
     {
       date: "Oct 2026",
-      tag: "SoftBank × Samsung",
-      title: "Autonomous Networks via Multi-Agent LTM Collaboration",
+      tag: "Samsung Research Blog",
+      title: "Agent Collaboration for Network Optimization: Connecting Network Operations Context and RAN Expertise",
       description:
-        "SoftBank and Samsung Electronics unveiled joint research on autonomous network operations powered by Large Telecom Models (LTM). The project establishes standardized multi-agent architectures (A2A, TMF921) enabling operator and vendor AI agents to collaboratively resolve complex network conditions and congestion scenarios. Demonstration showcased at SVFW Summit 2026.",
-      link: "https://www.softbank.jp/en/corp/technology/research/topics/235/",
-      linkLabel: "SoftBank Research Article"
+        "First-authored Samsung Research technical blog detailing the Samsung–SoftBank collaborative agent architecture that connects an operator Telco Agent (network operations context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at SVFW Summit 2026.",
+      links: [
+        {
+          label: "Samsung Research Blog (First Author)",
+          url: "https://research.samsung.com/blog/Agent-Collaboration-for-Network-Optimization-Connecting-Network-Operations-Context-and-RAN-Expertise"
+        },
+        {
+          label: "SoftBank Joint Research Article",
+          url: "https://www.softbank.jp/en/corp/technology/research/topics/235/"
+        }
+      ]
     },
     {
       date: "2024 - Present",
       tag: "Samsung Research",
-      title: "Next-Generation Telecom Intelligence & Agentic Foundation Models",
+      title: "Telecom Foundation Models & Agentic Network Optimization",
       description:
-        "Leading strategic research programs in telecom-native foundation models (LTM), closed-loop autonomous decision agents, and cross-layer wireless optimization architectures."
+        "Developing domain-specialized Large Telecom Models (LTM) and closed-loop multi-agent pipelines for automated root-cause analysis and wireless network configuration."
     }
   ],
   interests: [
@@ -42,11 +50,12 @@ export const cv = {
       role: "Staff Engineer",
       period: "Apr 2022 - Present",
       summary:
-        "Directing strategic research initiatives across telecom foundation models, multi-agent network autonomy, and intelligent wireless systems.",
+        "Research and development across Telco AI, multi-agent network optimization, context-aware wireless connectivity, and learned indoor sensing.",
       bullets: [
-        "Pioneering collaborative multi-agent architectures and Large Telecom Models (LTM) for automated network operations in partnership with global telecom operators.",
-        "Leading research on domain-specialized LLMs and autonomous decision pipelines for telecommunication infrastructure.",
-        "Architected intelligent connectivity algorithms and learned mobility mechanisms for next-generation wireless environments."
+        "Designed collaborative multi-agent architectures (Telco Agent and Vendor Agent) powered by Large Telecom Models (LTM) for autonomous RAN optimization in joint research with SoftBank.",
+        "Developing LLM-based decision-support and closed-loop optimization agents for wireless network operations.",
+        "Built learned context-aware cellular/Wi-Fi network switching, spatial discrimination, and motion-based proximity detection models using deep neural networks.",
+        "Developed indoor localization systems combining geomagnetic signals, Wi-Fi fingerprints, and machine learning methods."
       ]
     }
   ],
@@ -62,13 +71,15 @@ export const cv = {
       degree: "M.S. in Computer Science",
       school: "KAIST",
       period: "Sep 2010 - Aug 2012",
+      detail: "Advisor: Prof. Dongsoo Han",
       focus: "Thesis: Missing Signal Imputation for Accurate WLAN-based Indoor Localization System"
     },
     {
       degree: "B.S. in Computer Science",
       school: "Hanyang University",
       period: "Mar 2006 - Feb 2010",
-      focus: "Dean's List (GPA 3.91 / 4.50)"
+      detail: "Project: Intelligent Lane Detection",
+      focus: "LEE GAHYUNG Scholarship, Dean's List (GPA 3.91 / 4.50)"
     }
   ],
   researchProjects: [
@@ -179,33 +190,33 @@ export const cv = {
   publications: [
     {
       year: "2020",
-      title: "Indoor Localization Using Augmented Vector of Geomagnetic Field",
+      title: "ILoA: Indoor Localization Using Augmented Vector of Geomagnetic Field",
       venue: "IEEE Access",
       type: "Journal",
       authors: ["Sangjae Lee", "Seungwoo Chae", "Dongsoo Han"],
       url: "https://ieeexplore.ieee.org/document/9216148",
-      doi: "10.1109/ACCESS.2020.3029671",
-      bibtex: `@article{lee2020indoor,
-  title={Indoor Localization Using Augmented Vector of Geomagnetic Field},
+      doi: "10.1109/ACCESS.2020.3029281",
+      bibtex: `@article{lee2020iloa,
+  title={ILoA: Indoor Localization Using Augmented Vector of Geomagnetic Field},
   author={Lee, Sangjae and Chae, Seungwoo and Han, Dongsoo},
   journal={IEEE Access},
   volume={8},
-  pages={184852--184863},
+  pages={184242--184255},
   year={2020},
   publisher={IEEE},
-  doi={10.1109/ACCESS.2020.3029671}
+  doi={10.1109/ACCESS.2020.3029281}
 }`
     },
     {
       year: "2020",
-      title: "Fusion of the SLAM with Wi-Fi-Based Positioning Methods for Mobile Robot",
+      title: "Fusion of the SLAM with Wi-Fi-Based Positioning Methods for Mobile Robot-Based Learning Data Collection, Localization, and Tracking in Indoor Spaces",
       venue: "MDPI Sensors",
       type: "Journal",
       authors: ["Gunwoo Lee", "Byeong-Cheol Moon", "Sangjae Lee", "Dongsoo Han"],
       url: "https://www.mdpi.com/1424-8220/20/18/5182",
       doi: "10.3390/s20185182",
       bibtex: `@article{lee2020fusion,
-  title={Fusion of the SLAM with Wi-Fi-Based Positioning Methods for Mobile Robot},
+  title={Fusion of the SLAM with Wi-Fi-Based Positioning Methods for Mobile Robot-Based Learning Data Collection, Localization, and Tracking in Indoor Spaces},
   author={Lee, Gunwoo and Moon, Byeong-Cheol and Lee, Sangjae and Han, Dongsoo},
   journal={Sensors},
   volume={20},
@@ -218,18 +229,19 @@ export const cv = {
     },
     {
       year: "2019",
-      title: "Rover Who Make Indoor Radio Map",
+      title: "Rover Who Make Indoor Radio Map (Poster)",
       venue: "ACM MobiSys '19",
-      type: "Conference",
+      type: "Poster",
       authors: ["Sangjae Lee", "Dongsoo Han"],
       url: "https://dl.acm.org/doi/abs/10.1145/3307334.3328596",
       doi: "10.1145/3307334.3328596",
       bibtex: `@inproceedings{lee2019rover,
-  title={Rover Who Make Indoor Radio Map},
+  title={Rover Who Make Indoor Radio Map (poster)},
   author={Lee, Sangjae and Han, Dongsoo},
   booktitle={Proceedings of the 17th Annual International Conference on Mobile Systems, Applications, and Services (MobiSys '19)},
-  pages={668--669},
+  pages={508--509},
   year={2019},
+  organization={ACM},
   doi={10.1145/3307334.3328596}
 }`
     },
@@ -238,14 +250,22 @@ export const cv = {
       title: "Construction of an Indoor Positioning System for Home IoT Applications",
       venue: "IEEE ICC '17",
       type: "Conference",
-      authors: ["Sangjae Lee", "Seungwoo Chae", "Sukhoon Jung", "Dongsoo Han"],
+      authors: [
+        "Sangjae Lee",
+        "Namkyoung Lee",
+        "Jeonghee Ahn",
+        "Jaewon Kim",
+        "Byoungchul Moon",
+        "Suk-hoon Jung",
+        "Dongsoo Han"
+      ],
       url: "https://ieeexplore.ieee.org/abstract/document/7997159/",
       doi: "10.1109/ICC.2017.7997159",
       bibtex: `@inproceedings{lee2017construction,
   title={Construction of an Indoor Positioning System for Home IoT Applications},
-  author={Lee, Sangjae and Chae, Seungwoo and Jung, Sukhoon and Han, Dongsoo},
+  author={Lee, Sangjae and Lee, Namkyoung and Ahn, Jeonghee and Kim, Jaewon and Moon, Byoungchul and Jung, Suk-hoon and Han, Dongsoo},
   booktitle={2017 IEEE International Conference on Communications (ICC)},
-  pages={1--6},
+  pages={1--7},
   year={2017},
   organization={IEEE},
   doi={10.1109/ICC.2017.7997159}
@@ -258,16 +278,16 @@ export const cv = {
       type: "Journal",
       authors: ["Suk-hoon Jung", "Sangjae Lee", "Dongsoo Han"],
       url: "https://www.sciencedirect.com/science/article/pii/S1574119216000389",
-      doi: "10.1016/j.pmcj.2016.03.003",
+      doi: "10.1016/j.pmcj.2016.02.002",
       bibtex: `@article{jung2016crowdsourcing,
   title={A crowdsourcing-based global indoor positioning and navigation system},
   author={Jung, Suk-hoon and Lee, Sangjae and Han, Dongsoo},
   journal={Pervasive and Mobile Computing},
-  volume={29},
-  pages={29--44},
+  volume={31},
+  pages={94--106},
   year={2016},
   publisher={Elsevier},
-  doi={10.1016/j.pmcj.2016.03.003}
+  doi={10.1016/j.pmcj.2016.02.002}
 }`
     },
     {
@@ -277,17 +297,17 @@ export const cv = {
       type: "Journal",
       authors: ["Dongsoo Han", "Suk-hoon Jung", "Sangjae Lee"],
       url: "https://www.sciencedirect.com/science/article/pii/S2405959516300145",
-      doi: "10.1016/j.icte.2016.05.002",
+      doi: "10.1016/j.icte.2016.04.002",
       bibtex: `@article{han2016sensor,
   title={A sensor fusion method for Wi-Fi-based indoor positioning},
   author={Han, Dongsoo and Jung, Suk-hoon and Lee, Sangjae},
   journal={ICT Express},
   volume={2},
   number={2},
-  pages={69--72},
+  pages={71--74},
   year={2016},
   publisher={Elsevier},
-  doi={10.1016/j.icte.2016.05.002}
+  doi={10.1016/j.icte.2016.04.002}
 }`
     },
     {
@@ -302,7 +322,7 @@ export const cv = {
   title={KAILOS: KAIST Indoor Locating System},
   author={Han, Dongsoo and Lee, Sangjae and Kim, Sunghoon},
   booktitle={2014 International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
-  pages={671--674},
+  pages={615--619},
   year={2014},
   organization={IEEE},
   doi={10.1109/IPIN.2014.7275535}
@@ -310,17 +330,17 @@ export const cv = {
     },
     {
       year: "2012",
-      title: "Uncaught Signal Imputation for WLAN-Based Positioning",
+      title: "Uncaught Signal Imputation for Accuracy Enhancement of WLAN-Based Positioning Systems",
       venue: "ACM MobiGIS '12",
       type: "Conference",
       authors: ["Sangjae Lee", "Sukhoon Jung", "Dongsoo Han"],
       url: "https://dl.acm.org/doi/abs/10.1145/2442810.2442825",
       doi: "10.1145/2442810.2442825",
       bibtex: `@inproceedings{lee2012uncaught,
-  title={Uncaught Signal Imputation for WLAN-Based Positioning},
+  title={Uncaught Signal Imputation for Accuracy Enhancement of WLAN-Based Positioning Systems},
   author={Lee, Sangjae and Jung, Sukhoon and Han, Dongsoo},
   booktitle={Proceedings of the First ACM SIGSPATIAL International Workshop on Mobile Geographic Information Systems (MobiGIS '12)},
-  pages={57--64},
+  pages={80--85},
   year={2012},
   organization={ACM},
   doi={10.1145/2442810.2442825}
@@ -331,17 +351,17 @@ export const cv = {
       title: "Elekspot: A Platform for Urban Place Recognition via Crowdsourcing",
       venue: "IEEE/IPSJ SAINT '12",
       type: "Conference",
-      authors: ["Minkyu Lee", "SukHoon Jung", "Sangjae Lee", "Dongsoo Han"],
+      authors: ["Minkyu Lee", "Suk Hoon Jung", "Sangjae Lee", "Dongsoo Han"],
       url: "https://ieeexplore.ieee.org/abstract/document/6305280/",
-      doi: "10.1109/SAINT.2012.33",
+      doi: "10.1109/SAINT.2012.35",
       bibtex: `@inproceedings{lee2012elekspot,
   title={Elekspot: A Platform for Urban Place Recognition via Crowdsourcing},
-  author={Lee, Minkyu and Jung, SukHoon and Lee, Sangjae and Han, Dongsoo},
+  author={Lee, Minkyu and Jung, Suk Hoon and Lee, Sangjae and Han, Dongsoo},
   booktitle={2012 IEEE/IPSJ 12th International Symposium on Applications and the Internet (SAINT)},
-  pages={188--193},
+  pages={190--195},
   year={2012},
   organization={IEEE},
-  doi={10.1109/SAINT.2012.33}
+  doi={10.1109/SAINT.2012.35}
 }`
     }
   ],
@@ -358,11 +378,5 @@ export const cv = {
       label: "Languages",
       items: ["Python", "PyTorch", "C/C++", "Java", "Kotlin", "MATLAB"]
     }
-  ],
-  metrics: [
-    { value: "14+", label: "Years in research" },
-    { value: "9", label: "Peer-reviewed publications" },
-    { value: "11", label: "Research projects" }
-  ],
-  strengths: []
+  ]
 };

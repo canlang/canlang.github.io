@@ -45,7 +45,7 @@ const personJsonLd = {
     <header class="masthead">
       <div class="masthead-main">
         <h1 class="name">
-          {cv.name} <span class="ko-name">이상재</span>
+          {cv.name} <span class="ko-name" lang="ko">이상재</span>
         </h1>
         <p class="role-affiliation">
           {cv.title} | Ph.D., KAIST
@@ -60,7 +60,12 @@ const personJsonLd = {
 
         <!-- Balanced & Equal-Level Link Bar -->
         <nav class="links-row" aria-label="Primary Links">
-          <button id="copy-email-btn" class="text-link" data-email={cv.email}>
+          <button
+            id="copy-email-btn"
+            class="text-link"
+            data-email={cv.email}
+            title={`Click to copy ${cv.email}`}
+          >
             Email
           </button>
           <span class="sep" aria-hidden="true">/</span>
@@ -117,11 +122,16 @@ const personJsonLd = {
                 <h3 class="update-title">{item.title}</h3>
               </div>
               <p class="update-text">{item.description}</p>
-              {item.link && (
+              {item.links && item.links.length > 0 && (
                 <div class="update-link-wrap">
-                  <a href={item.link} target="_blank" rel="noreferrer" class="ext-link">
-                    Read Article ({item.linkLabel}) ↗
-                  </a>
+                  {item.links.map((link, idx) => (
+                    <>
+                      {idx > 0 && <span class="sep" aria-hidden="true">/</span>}
+                      <a href={link.url} target="_blank" rel="noreferrer" class="ext-link">
+                        {link.label} ↗
+                      </a>
+                    </>
+                  ))}
                 </div>
               )}
             </div>
@@ -314,7 +324,14 @@ const personJsonLd = {
     <footer class="page-footer">
       <p>© {new Date().getFullYear()} {cv.name}. Typeset with Astro & TypeScript.</p>
       <div class="footer-links">
-        <button id="copy-email-footer" class="footer-link-btn" data-email={cv.email}>Email</button>
+        <button
+          id="copy-email-footer"
+          class="footer-link-btn"
+          data-email={cv.email}
+          title={`Click to copy ${cv.email}`}
+        >
+          Email
+        </button>
         <span class="sep" aria-hidden="true">/</span>
         <a href={cv.github} target="_blank" rel="noreferrer">GitHub</a>
         <span class="sep" aria-hidden="true">/</span>
@@ -447,6 +464,7 @@ const personJsonLd = {
     --bg-tag: #f1f5f9;
     --border-subtle: #eaeaea;
     --border-strong: #222222;
+    --sep-color: #94a3b8;
 
     --text-primary: #111111;
     --text-secondary: #333333;
@@ -467,6 +485,7 @@ const personJsonLd = {
     --bg-tag: #1c1c1f;
     --border-subtle: #27272a;
     --border-strong: #f4f4f5;
+    --sep-color: #52525b;
 
     --text-primary: #f4f4f5;
     --text-secondary: #d4d4d8;
@@ -630,7 +649,7 @@ const personJsonLd = {
   }
 
   .sep {
-    color: var(--border-subtle);
+    color: var(--sep-color);
     font-size: 0.85rem;
   }
 
@@ -734,6 +753,10 @@ const personJsonLd = {
     margin-bottom: 0.4rem;
   }
   .update-link-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
     margin-top: 0.35rem;
   }
   .ext-link {
@@ -828,7 +851,7 @@ const personJsonLd = {
     font-weight: 600;
   }
   .meta-sep {
-    color: var(--border-subtle);
+    color: var(--sep-color);
   }
   .meta-actions {
     margin-left: 0.35rem;
