@@ -73,7 +73,7 @@ My work at Samsung Research bridges AI-driven autonomous network optimization wi
     [Oct 2026],
   )
   #v(0.15em)
-  First-authored Samsung Research technical blog detailing the Samsung–SoftBank collaborative agent architecture that connects an operator Telco Agent (network operations context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at SVFW Summit 2026 (#link("https://research.samsung.com/blog/Agent-Collaboration-for-Network-Optimization-Connecting-Network-Operations-Context-and-RAN-Expertise")[Samsung Research Blog] / #link("https://www.softbank.jp/en/corp/technology/research/topics/235/")[SoftBank Joint Research Article]).
+  Lead author of the Samsung Research technical blog post detailing the Samsung–SoftBank collaborative agent architecture that connects an operator Telco Agent (network operations context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at SVFW Summit 2026 (#link("https://research.samsung.com/blog/Agent-Collaboration-for-Network-Optimization-Connecting-Network-Operations-Context-and-RAN-Expertise")[Samsung Research Blog] / #link("https://www.softbank.jp/en/corp/technology/research/topics/235/")[SoftBank Joint Research Article]).
 ]
 #v(0.32em)
 #block(breakable: false)[

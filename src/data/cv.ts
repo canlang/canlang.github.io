@@ -17,10 +17,10 @@ export const cv = {
       tag: "Samsung Research Blog",
       title: "Agent Collaboration for Network Optimization: Connecting Network Operations Context and RAN Expertise",
       description:
-        "First-authored Samsung Research technical blog detailing the Samsung–SoftBank collaborative agent architecture that connects an operator Telco Agent (network operations context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at SVFW Summit 2026.",
+        "Lead author of the Samsung Research technical blog post detailing the Samsung–SoftBank collaborative agent architecture that connects an operator Telco Agent (network operations context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at SVFW Summit 2026.",
       links: [
         {
-          label: "Samsung Research Blog (First Author)",
+          label: "Samsung Research Blog",
           url: "https://research.samsung.com/blog/Agent-Collaboration-for-Network-Optimization-Connecting-Network-Operations-Context-and-RAN-Expertise"
         },
         {
