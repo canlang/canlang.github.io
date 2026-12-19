@@ -27,5 +27,11 @@ npm run preview
 ```
 
 ## Content Management
-CV and research data (experience, education, publications, patents, awards) are maintained in [`src/data/cv.ts`](src/data/cv.ts).
-PDF CV and static assets are located in [`public/`](public/).
+CV and research data (selected updates, research domains, publications, experience, research projects, platforms, education, competencies) are maintained in [`src/data/cv.ts`](src/data/cv.ts).
+The printable PDF CV is authored in Typst at [`scripts/academic-cv.typ`](scripts/academic-cv.typ) and compiled to [`public/sangjae-lee-pro-academic-cv.pdf`](public/sangjae-lee-pro-academic-cv.pdf):
+
+```bash
+typst compile scripts/academic-cv.typ public/sangjae-lee-pro-academic-cv.pdf
+```
+
+Static assets are located in [`public/`](public/).

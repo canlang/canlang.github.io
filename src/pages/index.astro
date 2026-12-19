@@ -36,7 +36,7 @@ const personJsonLd = {
     <!-- Top Minimal Navigation -->
     <header class="top-nav">
       <span class="nav-mark">Research Profile</span>
-      <button id="theme-toggle-btn" class="theme-icon-btn" title="Toggle Light / Dark mode" aria-label="Toggle theme">
+      <button id="theme-toggle-btn" type="button" class="theme-icon-btn" title="Toggle Light / Dark mode" aria-label="Toggle theme" aria-pressed="false">
         🌓
       </button>
     </header>
@@ -58,15 +58,20 @@ const personJsonLd = {
           {cv.intro}
         </p>
 
+        <p class="print-contact">
+          {cv.email} | research.studiosjlee.com | github.com/canlang | linkedin.com/in/sjlee-korea | {cv.location}
+        </p>
+
         <!-- Balanced & Equal-Level Link Bar -->
         <nav class="links-row" aria-label="Primary Links">
           <button
             id="copy-email-btn"
+            type="button"
             class="text-link"
             data-email={cv.email}
             title={`Click to copy ${cv.email}`}
           >
-            Email
+            {cv.email}
           </button>
           <span class="sep" aria-hidden="true">/</span>
           <a
@@ -189,7 +194,7 @@ const personJsonLd = {
     <section class="content-section">
       <div class="section-header-row">
         <h2 class="section-heading">Selected Publications</h2>
-        <span class="section-counter">{cv.publications.length} peer-reviewed articles</span>
+        <span class="section-counter">{cv.publications.length} peer-reviewed publications</span>
       </div>
 
       <ol class="publications-list">
@@ -218,12 +223,12 @@ const personJsonLd = {
                 <span class="badge-type">{paper.type}</span>
                 <span class="meta-actions">
                   [<a
-                    href={paper.url}
+                    href={`https://doi.org/${paper.doi}`}
                     target="_blank"
                     rel="noreferrer"
                     data-ga-event="open_paper"
                     data-ga-label={paper.title}
-                  >DOI / Paper ↗</a>]
+                  >DOI ↗</a>]
                   {paper.bibtex && (
                     <button
                       class="bibtex-toggle-btn"
@@ -242,6 +247,7 @@ const personJsonLd = {
                   <div class="bibtex-header">
                     <span>BibTeX Citation</span>
                     <button
+                      type="button"
                       class="copy-bibtex-btn"
                       data-bibtex={paper.bibtex}
                       data-paper-title={paper.title}
@@ -284,6 +290,9 @@ const personJsonLd = {
     <!-- Research Projects & Platforms -->
     <section class="content-section">
       <h2 class="section-heading">Research Projects & Platforms</h2>
+      <p class="section-subtitle">
+        Sponsored industry and government R&amp;D projects conducted during Ph.D. and postdoctoral research at KAIST (2012–2021).
+      </p>
       <div class="grants-list">
         {cv.researchProjects.map((group) => (
           <div class="grant-row">
@@ -372,6 +381,7 @@ const personJsonLd = {
       <div class="footer-links">
         <button
           id="copy-email-footer"
+          type="button"
           class="footer-link-btn"
           data-email={cv.email}
           title={`Click to copy ${cv.email}`}
@@ -442,11 +452,15 @@ const personJsonLd = {
 
   // Minimal Theme Toggle
   const themeBtn = document.getElementById("theme-toggle-btn");
-  themeBtn?.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    showToast(`Switched to ${isDark ? "Dark" : "Light"} mode`);
-  });
+  if (themeBtn) {
+    themeBtn.setAttribute("aria-pressed", String(document.documentElement.classList.contains("dark")));
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      showToast(`Switched to ${isDark ? "Dark" : "Light"} mode`);
+    });
+  }
 
   function trackEvent(eventName: string, params: Record<string, string> = {}) {
     const w = window as Window & { gtag?: (...args: unknown[]) => void };
@@ -457,8 +471,9 @@ const personJsonLd = {
 
   // Copy Email Handlers
   function copyEmail(email: string, linkLocation: "header_email" | "footer_email") {
+    if (!email) return;
     if (!navigator.clipboard) {
-      showToast("Failed to copy to clipboard");
+      showToast(`Email: ${email}`);
       return;
     }
     navigator.clipboard
@@ -468,17 +483,17 @@ const personJsonLd = {
         showToast(`Email copied: ${email}`);
       })
       .catch(() => {
-        showToast("Failed to copy to clipboard");
+        showToast(`Email: ${email}`);
       });
   }
 
   document.getElementById("copy-email-btn")?.addEventListener("click", (e) => {
-    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "summit@kaist.ac.kr";
+    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "";
     copyEmail(email, "header_email");
   });
 
   document.getElementById("copy-email-footer")?.addEventListener("click", (e) => {
-    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "summit@kaist.ac.kr";
+    const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "";
     copyEmail(email, "footer_email");
   });
 
@@ -710,6 +725,10 @@ const personJsonLd = {
     color: var(--text-secondary);
     line-height: 1.65;
     margin-bottom: 1.5rem;
+  }
+
+  .print-contact {
+    display: none;
   }
 
   /* Links Row (Equal Hierarchy) */
@@ -1054,6 +1073,12 @@ const personJsonLd = {
   }
 
   /* Research Projects & Platforms */
+  .section-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: -0.5rem;
+    margin-bottom: 1.15rem;
+  }
   .grants-list {
     display: flex;
     flex-direction: column;
@@ -1304,8 +1329,15 @@ const personJsonLd = {
     .links-row,
     .meta-actions,
     .bibtex-container,
+    .page-footer,
     .toast {
       display: none !important;
+    }
+    .print-contact {
+      display: block !important;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
     }
     .masthead,
     .content-section {

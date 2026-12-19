@@ -10,14 +10,14 @@ export const cv = {
   intro:
     "Staff Engineer at Samsung Research with a Ph.D. in Computer Science from KAIST. My research spans Large Telecom Models (LTM), multi-agent network optimization, context-aware wireless connectivity, and indoor localization.",
   profile:
-    "My work at Samsung Research bridges AI-driven autonomous network optimization with physical-layer wireless sensing and connectivity. Building on foundational research in geomagnetic/Wi-Fi indoor localization and learned multi-RAT switching, I currently design interoperable multi-agent architectures—including joint research with SoftBank—connecting operator operations context with RAN expertise.",
+    "My work at Samsung Research bridges AI-driven autonomous network optimization with signal-level wireless sensing and connectivity. Building on foundational research in geomagnetic/Wi-Fi indoor localization and learned multi-RAT switching, I currently design interoperable multi-agent architectures—including joint research with SoftBank—connecting network operations context with RAN expertise.",
   recentHighlights: [
     {
-      date: "Oct 2026",
+      date: "Dec 2026",
       tag: "Samsung Research Blog",
       title: "Agent Collaboration for Network Optimization: Connecting Network Operations Context and RAN Expertise",
       description:
-        "Lead author of the Samsung Research technical blog post detailing the Samsung–SoftBank collaborative agent architecture that connects an operator Telco Agent (network operations context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at SVFW Summit 2026.",
+        "Lead author of the Samsung Research technical blog post detailing the Samsung–SoftBank collaborative agent architecture that connects a Telco Agent (network context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at the Silicon Valley Future Wireless (SVFW) Summit 2026.",
       links: [
         {
           label: "Samsung Research Blog",
@@ -30,7 +30,7 @@ export const cv = {
       ]
     },
     {
-      date: "2024 - Present",
+      date: "2024 – Present",
       tag: "Samsung Research",
       title: "Telecom Foundation Models & Agentic Network Optimization",
       description:
@@ -40,7 +40,7 @@ export const cv = {
   interests: [
     "Large Telecom Models (LTM) & Telco AI",
     "Multi-Agent Autonomous Networks",
-    "Agent-to-Agent (A2A) Protocols",
+    "Agent2Agent (A2A) Protocols",
     "Context-Aware Wireless Systems",
     "Sensor Fusion & Signal Processing"
   ],
@@ -48,14 +48,25 @@ export const cv = {
     {
       company: "Samsung Research",
       role: "Staff Engineer",
-      period: "Apr 2022 - Present",
+      period: "Apr 2022 – Present",
       summary:
         "Research and development across Telco AI, multi-agent network optimization, context-aware wireless connectivity, and learned indoor sensing.",
       bullets: [
-        "Designed collaborative multi-agent architectures (Telco Agent and Vendor Agent) powered by Large Telecom Models (LTM) for autonomous RAN optimization in joint research with SoftBank.",
-        "Developing LLM-based decision-support and closed-loop optimization agents for wireless network operations.",
+        "Design collaborative multi-agent architectures (Telco Agent and Vendor Agent) powered by Large Telecom Models (LTM) for autonomous RAN optimization in joint research with SoftBank.",
+        "Develop LLM-based decision-support and closed-loop optimization agents for wireless network operations.",
         "Built learned context-aware cellular/Wi-Fi network switching, spatial discrimination, and motion-based proximity detection models using deep neural networks.",
         "Developed indoor localization systems combining geomagnetic signals, Wi-Fi fingerprints, and machine learning methods."
+      ]
+    },
+    {
+      company: "KAIST",
+      role: "Postdoctoral Researcher",
+      period: "Mar 2021 – Feb 2022",
+      summary:
+        "Postdoctoral research in indoor localization, multi-sensor fusion, and automated crowdsourced radio map construction.",
+      bullets: [
+        "Developed sensor fusion algorithms for indoor positioning integrating Pedestrian Dead Reckoning (PDR) with visual-inertial odometry (VIO) and geomagnetic field data.",
+        "Completed industry-academic joint R&D with Huawei R&D on automated crowdsourcing techniques for indoor radio map construction."
       ]
     }
   ],
@@ -63,21 +74,21 @@ export const cv = {
     {
       degree: "Ph.D. in Computer Science",
       school: "KAIST",
-      period: "Sep 2012 - Feb 2021",
+      period: "Sep 2012 – Feb 2021",
       detail: "Advisor: Prof. Dongsoo Han",
       focus: "Dissertation: High-precision Indoor Positioning using Geomagnetic Anomaly"
     },
     {
       degree: "M.S. in Computer Science",
       school: "KAIST",
-      period: "Sep 2010 - Aug 2012",
+      period: "Sep 2010 – Aug 2012",
       detail: "Advisor: Prof. Dongsoo Han",
       focus: "Thesis: Missing Signal Imputation for Accurate WLAN-based Indoor Localization System"
     },
     {
       degree: "B.S. in Computer Science",
       school: "Hanyang University",
-      period: "Mar 2006 - Feb 2010",
+      period: "Mar 2006 – Feb 2010",
       detail: "Project: Intelligent Lane Detection",
       focus: "Academic Merit & Lee Gahyung Scholarships, Dean's List"
     }
@@ -89,7 +100,7 @@ export const cv = {
       projects: [
         {
           title: "Automated Techniques for Crowdsourcing Radio Map Construction",
-          period: "Oct 2018 - Sep 2021"
+          period: "Oct 2018 – Sep 2021"
         }
       ]
     },
@@ -99,11 +110,11 @@ export const cv = {
       projects: [
         {
           title: "Crowdsourcing-based Indoor GPS System",
-          period: "Mar 2020 - Feb 2021"
+          period: "Mar 2020 – Feb 2021"
         },
         {
-          title: "Integrated Operation Technology for Science Museum Services Based on GIPS",
-          period: "Jan 2019 - Dec 2019"
+          title: "Integrated Operation Technology for Science Museum Services Based on Global Indoor Positioning System (GIPS)",
+          period: "Jan 2019 – Dec 2019"
         }
       ]
     },
@@ -113,11 +124,11 @@ export const cv = {
       projects: [
         {
           title: "COVID-19 Infection Prevention System in Hospitals",
-          period: "Aug 2020 - Dec 2020"
+          period: "Aug 2020 – Dec 2020"
         },
         {
           title: "Robot-based Indoor Positioning for Location-based Home IoT Service Platform",
-          period: "Sep 2016 - Dec 2016"
+          period: "Sep 2016 – Dec 2016"
         }
       ]
     },
@@ -127,15 +138,15 @@ export const cv = {
       projects: [
         {
           title: "Location-based Malicious Access Point Detection Technology",
-          period: "May 2018 - Dec 2018"
+          period: "May 2018 – Dec 2018"
         },
         {
           title: "Wi-Fi-based Map Construction and Positioning Technology",
-          period: "Apr 2016 - Mar 2017"
+          period: "Apr 2016 – Mar 2017"
         },
         {
           title: "Automatic Generation and Update Technology for Radio Maps",
-          period: "May 2013 - Feb 2014"
+          period: "May 2013 – Feb 2014"
         }
       ]
     },
@@ -145,7 +156,7 @@ export const cv = {
       projects: [
         {
           title: "Integrated Safety Management System for Offshore Plant Workers Based on Hybrid Positioning Technology",
-          period: "May 2017 - Jul 2018"
+          period: "May 2017 – Jul 2018"
         }
       ]
     },
@@ -155,7 +166,7 @@ export const cv = {
       projects: [
         {
           title: "Feasibility Test and Evaluation of Applying Existing Indoor Positioning Technology to Railway Stations",
-          period: "Nov 2014 - Jun 2015"
+          period: "Nov 2014 – Jun 2015"
         }
       ]
     },
@@ -165,7 +176,7 @@ export const cv = {
       projects: [
         {
           title: "KTNET-KAIST Joint Research Center Support Project",
-          period: "Dec 2012 - Jan 2015"
+          period: "Dec 2012 – Jan 2015"
         }
       ]
     }
@@ -174,13 +185,13 @@ export const cv = {
     {
       name: "KAILOS",
       title: "Crowdsourcing Indoor Positioning Service Platform",
-      period: "2014 - 2016",
+      period: "2014 – 2016",
       url: "https://kailos.io",
       description:
         "Contributed to backend APIs, data ingestion workflows, map management, and positioning services for a public crowdsourced indoor localization platform."
     },
     {
-      name: "IPIN'14",
+      name: "IPIN '14",
       title: "On-site Indoor Positioning and Navigation Competition",
       period: "2014",
       description:
@@ -197,7 +208,7 @@ export const cv = {
       url: "https://ieeexplore.ieee.org/document/9216148",
       doi: "10.1109/ACCESS.2020.3029281",
       bibtex: `@article{lee2020iloa,
-  title={ILoA: Indoor Localization Using Augmented Vector of Geomagnetic Field},
+  title={{ILoA}: Indoor Localization Using Augmented Vector of Geomagnetic Field},
   author={Lee, Sangjae and Chae, Seungwoo and Han, Dongsoo},
   journal={IEEE Access},
   volume={8},
@@ -216,7 +227,7 @@ export const cv = {
       url: "https://www.mdpi.com/1424-8220/20/18/5182",
       doi: "10.3390/s20185182",
       bibtex: `@article{lee2020fusion,
-  title={Fusion of the SLAM with Wi-Fi-Based Positioning Methods for Mobile Robot-Based Learning Data Collection, Localization, and Tracking in Indoor Spaces},
+  title={Fusion of the {SLAM} with {Wi-Fi}-Based Positioning Methods for Mobile Robot-Based Learning Data Collection, Localization, and Tracking in Indoor Spaces},
   author={Lee, Gunwoo and Moon, Byeong-Cheol and Lee, Sangjae and Han, Dongsoo},
   journal={Sensors},
   volume={20},
@@ -236,7 +247,7 @@ export const cv = {
       url: "https://dl.acm.org/doi/abs/10.1145/3307334.3328596",
       doi: "10.1145/3307334.3328596",
       bibtex: `@inproceedings{lee2019rover,
-  title={Rover Who Make Indoor Radio Map (poster)},
+  title={Rover Who Make Indoor Radio Map (Poster)},
   author={Lee, Sangjae and Han, Dongsoo},
   booktitle={Proceedings of the 17th Annual International Conference on Mobile Systems, Applications, and Services (MobiSys '19)},
   pages={508--509},
@@ -262,7 +273,7 @@ export const cv = {
       url: "https://ieeexplore.ieee.org/abstract/document/7997159/",
       doi: "10.1109/ICC.2017.7997159",
       bibtex: `@inproceedings{lee2017construction,
-  title={Construction of an Indoor Positioning System for Home IoT Applications},
+  title={Construction of an Indoor Positioning System for Home {IoT} Applications},
   author={Lee, Sangjae and Lee, Namkyoung and Ahn, Jeonghee and Kim, Jaewon and Moon, Byoungchul and Jung, Suk-hoon and Han, Dongsoo},
   booktitle={2017 IEEE International Conference on Communications (ICC)},
   pages={1--7},
@@ -280,7 +291,7 @@ export const cv = {
       url: "https://www.sciencedirect.com/science/article/pii/S1574119216000389",
       doi: "10.1016/j.pmcj.2016.02.002",
       bibtex: `@article{jung2016crowdsourcing,
-  title={A crowdsourcing-based global indoor positioning and navigation system},
+  title={A Crowdsourcing-Based Global Indoor Positioning and Navigation System},
   author={Jung, Suk-hoon and Lee, Sangjae and Han, Dongsoo},
   journal={Pervasive and Mobile Computing},
   volume={31},
@@ -299,7 +310,7 @@ export const cv = {
       url: "https://www.sciencedirect.com/science/article/pii/S2405959516300145",
       doi: "10.1016/j.icte.2016.04.002",
       bibtex: `@article{han2016sensor,
-  title={A sensor fusion method for Wi-Fi-based indoor positioning},
+  title={A Sensor Fusion Method for {Wi-Fi}-Based Indoor Positioning},
   author={Han, Dongsoo and Jung, Suk-hoon and Lee, Sangjae},
   journal={ICT Express},
   volume={2},
@@ -319,7 +330,7 @@ export const cv = {
       url: "https://ieeexplore.ieee.org/abstract/document/7275535/",
       doi: "10.1109/IPIN.2014.7275535",
       bibtex: `@inproceedings{han2014kailos,
-  title={KAILOS: KAIST Indoor Locating System},
+  title={{KAILOS}: {KAIST} Indoor Locating System},
   author={Han, Dongsoo and Lee, Sangjae and Kim, Sunghoon},
   booktitle={2014 International Conference on Indoor Positioning and Indoor Navigation (IPIN)},
   pages={615--619},
@@ -337,7 +348,7 @@ export const cv = {
       url: "https://dl.acm.org/doi/abs/10.1145/2442810.2442825",
       doi: "10.1145/2442810.2442825",
       bibtex: `@inproceedings{lee2012uncaught,
-  title={Uncaught Signal Imputation for Accuracy Enhancement of WLAN-Based Positioning Systems},
+  title={Uncaught Signal Imputation for Accuracy Enhancement of {WLAN}-Based Positioning Systems},
   author={Lee, Sangjae and Jung, Sukhoon and Han, Dongsoo},
   booktitle={Proceedings of the First ACM SIGSPATIAL International Workshop on Mobile Geographic Information Systems (MobiGIS '12)},
   pages={80--85},
@@ -372,11 +383,11 @@ export const cv = {
     },
     {
       label: "Methods & Tools",
-      items: ["Agentic Frameworks", "Inter-Agent Protocol (A2A)", "Deep Learning", "Sensor Fusion", "Factor-Graph Optimization"]
+      items: ["Agentic Frameworks", "Agent2Agent (A2A) Protocol", "PyTorch", "Deep Learning", "Sensor Fusion", "Factor-Graph Optimization"]
     },
     {
       label: "Languages",
-      items: ["Python", "PyTorch", "C/C++", "Java", "Kotlin", "MATLAB"]
+      items: ["Python", "C/C++", "Java", "Kotlin", "MATLAB"]
     }
   ]
 };

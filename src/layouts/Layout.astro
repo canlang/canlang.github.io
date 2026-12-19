@@ -41,7 +41,7 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION || "";
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sangjae Lee" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
