@@ -80,15 +80,39 @@ const personJsonLd = {
             CV (PDF) ↗
           </a>
           <span class="sep" aria-hidden="true">/</span>
-          <a href={cv.github} target="_blank" rel="noreferrer" class="text-link">
+          <a
+            href={cv.github}
+            target="_blank"
+            rel="noreferrer"
+            class="text-link"
+            data-ga-event="click_outbound"
+            data-ga-location="header_github"
+            data-ga-label="GitHub"
+          >
             GitHub ↗
           </a>
           <span class="sep" aria-hidden="true">/</span>
-          <a href={cv.linkedin} target="_blank" rel="noreferrer" class="text-link">
+          <a
+            href={cv.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            class="text-link"
+            data-ga-event="click_outbound"
+            data-ga-location="header_linkedin"
+            data-ga-label="LinkedIn"
+          >
             LinkedIn ↗
           </a>
           <span class="sep" aria-hidden="true">/</span>
-          <a href={cv.scholar} target="_blank" rel="noreferrer" class="text-link">
+          <a
+            href={cv.scholar}
+            target="_blank"
+            rel="noreferrer"
+            class="text-link"
+            data-ga-event="click_outbound"
+            data-ga-location="header_scholar"
+            data-ga-label="Google Scholar"
+          >
             Google Scholar ↗
           </a>
           <span class="sep" aria-hidden="true">/</span>
@@ -127,7 +151,15 @@ const personJsonLd = {
                   {item.links.map((link, idx) => (
                     <>
                       {idx > 0 && <span class="sep" aria-hidden="true">/</span>}
-                      <a href={link.url} target="_blank" rel="noreferrer" class="ext-link">
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="ext-link"
+                        data-ga-event="click_outbound"
+                        data-ga-location="selected_update"
+                        data-ga-label={link.label}
+                      >
                         {link.label} ↗
                       </a>
                     </>
@@ -193,7 +225,12 @@ const personJsonLd = {
                     data-ga-label={paper.title}
                   >DOI / Paper ↗</a>]
                   {paper.bibtex && (
-                    <button class="bibtex-toggle-btn" type="button" aria-expanded="false">
+                    <button
+                      class="bibtex-toggle-btn"
+                      type="button"
+                      aria-expanded="false"
+                      data-paper-title={paper.title}
+                    >
                       [BibTeX]
                     </button>
                   )}
@@ -274,7 +311,16 @@ const personJsonLd = {
               <div class="grant-title-line">
                 <span class="grant-name">
                   {platform.url ? (
-                    <a href={platform.url} target="_blank" rel="noreferrer">{platform.name} — {platform.title} ↗</a>
+                    <a
+                      href={platform.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-ga-event="click_outbound"
+                      data-ga-location="platform_link"
+                      data-ga-label={platform.name}
+                    >
+                      {platform.name} — {platform.title} ↗
+                    </a>
                   ) : (
                     `${platform.name} — ${platform.title}`
                   )}
@@ -333,11 +379,38 @@ const personJsonLd = {
           Email
         </button>
         <span class="sep" aria-hidden="true">/</span>
-        <a href={cv.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a
+          href={cv.github}
+          target="_blank"
+          rel="noreferrer"
+          data-ga-event="click_outbound"
+          data-ga-location="footer_github"
+          data-ga-label="GitHub"
+        >
+          GitHub
+        </a>
         <span class="sep" aria-hidden="true">/</span>
-        <a href={cv.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a
+          href={cv.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          data-ga-event="click_outbound"
+          data-ga-location="footer_linkedin"
+          data-ga-label="LinkedIn"
+        >
+          LinkedIn
+        </a>
         <span class="sep" aria-hidden="true">/</span>
-        <a href={cv.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
+        <a
+          href={cv.scholar}
+          target="_blank"
+          rel="noreferrer"
+          data-ga-event="click_outbound"
+          data-ga-location="footer_scholar"
+          data-ga-label="Google Scholar"
+        >
+          Google Scholar
+        </a>
         <span class="sep" aria-hidden="true">/</span>
         <a
           href="/sangjae-lee-pro-academic-cv.pdf"
@@ -383,7 +456,7 @@ const personJsonLd = {
   }
 
   // Copy Email Handlers
-  function copyEmail(email: string, location: "header" | "footer") {
+  function copyEmail(email: string, linkLocation: "header_email" | "footer_email") {
     if (!navigator.clipboard) {
       showToast("Failed to copy to clipboard");
       return;
@@ -391,7 +464,7 @@ const personJsonLd = {
     navigator.clipboard
       .writeText(email)
       .then(() => {
-        trackEvent("copy_email", { location });
+        trackEvent("copy_email", { link_location: linkLocation });
         showToast(`Email copied: ${email}`);
       })
       .catch(() => {
@@ -401,12 +474,12 @@ const personJsonLd = {
 
   document.getElementById("copy-email-btn")?.addEventListener("click", (e) => {
     const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "summit@kaist.ac.kr";
-    copyEmail(email, "header");
+    copyEmail(email, "header_email");
   });
 
   document.getElementById("copy-email-footer")?.addEventListener("click", (e) => {
     const email = (e.currentTarget as HTMLElement).getAttribute("data-email") || "summit@kaist.ac.kr";
-    copyEmail(email, "footer");
+    copyEmail(email, "footer_email");
   });
 
   // BibTeX Toggle & Copy
@@ -417,6 +490,10 @@ const personJsonLd = {
       if (drawer) {
         const isHidden = drawer.classList.toggle("hidden");
         btn.setAttribute("aria-expanded", String(!isHidden));
+        if (!isHidden) {
+          const paperTitle = btn.getAttribute("data-paper-title") || "";
+          trackEvent("toggle_bibtex", { paper_title: paperTitle });
+        }
       }
     });
   });
@@ -452,6 +529,17 @@ const personJsonLd = {
     link.addEventListener("click", () => {
       const paperTitle = link.getAttribute("data-ga-label") || "";
       trackEvent("open_paper", { paper_title: paperTitle });
+    });
+  });
+
+  document.querySelectorAll('[data-ga-event="click_outbound"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const linkLocation = link.getAttribute("data-ga-location") || "unknown";
+      const linkLabel = link.getAttribute("data-ga-label") || "";
+      trackEvent("click_outbound", {
+        link_location: linkLocation,
+        link_label: linkLabel
+      });
     });
   });
 </script>
