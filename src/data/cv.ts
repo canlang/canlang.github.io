@@ -1,21 +1,22 @@
 export const cv = {
   name: "Sangjae Lee",
   title: "Staff Engineer, Samsung Research",
-  headline: "Telco AI | Autonomous Agentic Networks | Wireless Intelligence",
+  headline: "Telco AI | Autonomous Agentic Networks | Wireless Sensing & Localization",
   email: "summit@kaist.ac.kr",
   github: "https://github.com/canlang",
   linkedin: "https://www.linkedin.com/in/sjlee-korea/",
   scholar: "https://scholar.google.com/citations?user=N4F2m_MAAAAJ",
   location: "Seoul, Republic of Korea",
   intro:
-    "Staff Engineer at Samsung Research with a Ph.D. in Computer Science from KAIST. My research spans Large Telecom Models (LTM), multi-agent network optimization, context-aware wireless connectivity, and indoor localization.",
+    "Staff Engineer at Samsung Research with a Ph.D. in Computer Science from KAIST. My research spans AI-driven wireless systems—from multi-sensor indoor localization and context-aware connectivity to Large Telecom Models (LTM) and autonomous multi-agent networks.",
   profile:
-    "My work at Samsung Research bridges AI-driven autonomous network optimization with signal-level wireless sensing and connectivity. Building on foundational research in geomagnetic/Wi-Fi indoor localization and learned multi-RAT switching, I currently design interoperable multi-agent architectures—including joint research with SoftBank—connecting network operations context with RAN expertise.",
-  recentHighlights: [
+    "My research focuses on transforming noisy physical-world wireless signals and operational context into dependable localization, connectivity, and network optimization decisions. Across academic and industrial R&D at KAIST and Samsung Research, my work has evolved from geomagnetic and Wi-Fi indoor positioning, multi-sensor fusion, and crowdsourced radio mapping to learned multi-RAT connectivity and collaborative multi-agent architectures for autonomous mobile networks.",
+  technicalArticles: [
     {
       date: "Dec 2026",
-      tag: "Samsung Research Blog",
+      tag: "Technical Blog & Demo",
       title: "Agent Collaboration for Network Optimization: Connecting Network Operations Context and RAN Expertise",
+      url: "https://research.samsung.com/blog/Agent-Collaboration-for-Network-Optimization-Connecting-Network-Operations-Context-and-RAN-Expertise",
       description:
         "Lead author of the Samsung Research technical blog post detailing the Samsung–SoftBank collaborative agent architecture that connects a Telco Agent (network context, demand forecasts, and operational policies) with a Vendor Agent (RAN technical feasibility) for autonomous network optimization—demonstrated in a stadium-event scenario at the Silicon Valley Future Wireless (SVFW) Summit 2026.",
       links: [
@@ -28,21 +29,14 @@ export const cv = {
           url: "https://www.softbank.jp/en/corp/technology/research/topics/235/"
         }
       ]
-    },
-    {
-      date: "2024 – Present",
-      tag: "Samsung Research",
-      title: "Telecom Foundation Models & Agentic Network Optimization",
-      description:
-        "Developing domain-specialized Large Telecom Models (LTM) and closed-loop multi-agent pipelines for automated root-cause analysis and wireless network configuration."
     }
   ],
   interests: [
     "Large Telecom Models (LTM) & Telco AI",
     "Multi-Agent Autonomous Networks",
-    "Agent2Agent (A2A) Protocols",
-    "Context-Aware Wireless Systems",
-    "Sensor Fusion & Signal Processing"
+    "Context-Aware Wireless Connectivity",
+    "Indoor Localization & Spatial Sensing",
+    "Multi-Sensor Fusion & Signal Processing"
   ],
   experience: [
     {
@@ -50,12 +44,13 @@ export const cv = {
       role: "Staff Engineer",
       period: "Apr 2022 – Present",
       summary:
-        "Research and development across Telco AI, multi-agent network optimization, context-aware wireless connectivity, and learned indoor sensing.",
+        "Research and development spanning multi-sensor indoor positioning, learned wireless sensing and multi-RAT connectivity, and multi-agent autonomous network optimization.",
       bullets: [
-        "Design collaborative multi-agent architectures (Telco Agent and Vendor Agent) powered by Large Telecom Models (LTM) for autonomous RAN optimization in joint research with SoftBank.",
-        "Develop LLM-based decision-support and closed-loop optimization agents for wireless network operations.",
-        "Built learned context-aware cellular/Wi-Fi network switching, spatial discrimination, and motion-based proximity detection models using deep neural networks.",
-        "Developed indoor localization systems combining geomagnetic signals, Wi-Fi fingerprints, and machine learning methods."
+        "Design collaborative multi-agent architectures (Telco Agent and Vendor Agent) powered by Large Telecom Models (LTM) to connect network operations context with RAN optimization in joint research with SoftBank, demonstrated at SVFW Summit 2026.",
+        "Develop domain-specialized LLM decision-support and closed-loop optimization pipelines for automated root-cause analysis and wireless network configuration.",
+        "Engineered learned context-aware network switching mechanisms between cellular and Wi-Fi for mobile connectivity optimization.",
+        "Built deep neural network models for fine-grained indoor spatial discrimination across near-identical environments and motion-based proximity detection for device interaction and sensing.",
+        "Developed AI-driven indoor localization and sensor fusion systems combining geomagnetic signals, Wi-Fi fingerprints, and inertial measurements."
       ]
     },
     {
@@ -379,11 +374,24 @@ export const cv = {
   skills: [
     {
       label: "Research Domains",
-      items: ["Large Telecom Models (LTM)", "Multi-Agent Systems", "Autonomous Networks", "Wireless Connectivity & Mobility", "Indoor Localization & SLAM"]
+      items: [
+        "Large Telecom Models (LTM) & Telco AI",
+        "Multi-Agent Autonomous Networks",
+        "Wireless Connectivity & Mobility",
+        "Indoor Localization & SLAM",
+        "Crowdsourced Radio Mapping"
+      ]
     },
     {
       label: "Methods & Tools",
-      items: ["Agentic Frameworks", "Agent2Agent (A2A) Protocol", "PyTorch", "Deep Learning", "Sensor Fusion", "Factor-Graph Optimization"]
+      items: [
+        "Agentic Frameworks",
+        "Agent2Agent (A2A) Protocol",
+        "Deep Learning (PyTorch)",
+        "Multi-Sensor Fusion (PDR/VIO)",
+        "Factor-Graph Optimization",
+        "Wireless Signal Processing"
+      ]
     },
     {
       label: "Languages",

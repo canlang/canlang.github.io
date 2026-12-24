@@ -138,17 +138,64 @@ const personJsonLd = {
       </div>
     </header>
 
-    <!-- Recent Highlights (News & Selected Updates) -->
+    <!-- Research Focus & Domains -->
     <section class="content-section">
-      <h2 class="section-heading">Selected Updates</h2>
+      <h2 class="section-heading">Research Domains</h2>
+      <p class="prose-text">
+        {cv.profile}
+      </p>
+      <div class="tags-container">
+        {cv.interests.map((interest) => (
+          <span class="domain-tag">{interest}</span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section class="content-section">
+      <h2 class="section-heading">Experience</h2>
+      <div class="experience-list">
+        {cv.experience.map((job) => (
+          <article class="exp-entry">
+            <div class="exp-title-row">
+              <span class="exp-company-role">
+                <strong>{job.company}</strong> — <span class="exp-role">{job.role}</span>
+              </span>
+              <span class="exp-period">{job.period}</span>
+            </div>
+            <p class="exp-summary-text">{job.summary}</p>
+            <ul class="exp-bullet-list">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Technical Articles & Demonstrations -->
+    <section class="content-section">
+      <h2 class="section-heading">Technical Articles & Demonstrations</h2>
       <div class="updates-stream">
-        {cv.recentHighlights.map((item) => (
+        {cv.technicalArticles.map((item) => (
           <div class="update-entry">
             <span class="update-date">{item.date}</span>
             <div class="update-content">
               <div class="update-title-line">
                 <span class="update-tag">{item.tag}</span>
-                <h3 class="update-title">{item.title}</h3>
+                <h3 class="update-title">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-ga-event="click_outbound"
+                    data-ga-location="technical_article"
+                    data-ga-label={item.title}
+                  >
+                    {item.title}
+                  </a>
+                </h3>
               </div>
               <p class="update-text">{item.description}</p>
               {item.links && item.links.length > 0 && (
@@ -162,7 +209,7 @@ const personJsonLd = {
                         rel="noreferrer"
                         class="ext-link"
                         data-ga-event="click_outbound"
-                        data-ga-location="selected_update"
+                        data-ga-location="technical_article"
                         data-ga-label={link.label}
                       >
                         {link.label} ↗
@@ -173,19 +220,6 @@ const personJsonLd = {
               )}
             </div>
           </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Research Focus & Domains -->
-    <section class="content-section">
-      <h2 class="section-heading">Research Domains</h2>
-      <p class="prose-text">
-        {cv.profile}
-      </p>
-      <div class="tags-container">
-        {cv.interests.map((interest) => (
-          <span class="domain-tag">{interest}</span>
         ))}
       </div>
     </section>
@@ -262,29 +296,6 @@ const personJsonLd = {
           </li>
         ))}
       </ol>
-    </section>
-
-    <!-- Professional Experience -->
-    <section class="content-section">
-      <h2 class="section-heading">Experience</h2>
-      <div class="experience-list">
-        {cv.experience.map((job) => (
-          <article class="exp-entry">
-            <div class="exp-title-row">
-              <span class="exp-company-role">
-                <strong>{job.company}</strong> — <span class="exp-role">{job.role}</span>
-              </span>
-              <span class="exp-period">{job.period}</span>
-            </div>
-            <p class="exp-summary-text">{job.summary}</p>
-            <ul class="exp-bullet-list">
-              {job.bullets.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
     </section>
 
     <!-- Research Projects & Platforms -->
@@ -852,6 +863,14 @@ const personJsonLd = {
     font-size: 1.025rem;
     font-weight: 700;
     color: var(--text-primary);
+  }
+  .update-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .update-title a:hover {
+    color: var(--link-color);
+    text-decoration: underline;
   }
   .update-text {
     font-size: 0.925rem;
